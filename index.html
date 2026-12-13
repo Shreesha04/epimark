@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Epimark – keep track of what you watch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <a class="logo" href="/">Epimark</a>
+    <nav>
+      <a href="#" aria-current="page">Search</a>
+      <a href="#">My shows</a>
+      <a href="#">Calendar</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>What are you watching?</h1>
+      <p>Search for a show and keep track of every episode.</p>
+
+      <form class="search" id="search-form" role="search">
+        <label for="search-input" class="visually-hidden">Search TV shows</label>
+        <input id="search-input" type="search" placeholder="Try &quot;Breaking Bad&quot;" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+    </section>
+
+    <section class="results" aria-labelledby="results-title">
+      <h2 id="results-title">Results</h2>
+
+      <!-- Placeholder cards. Later, JavaScript will fill this grid with real shows from TMDB. -->
+      <div class="grid" id="results-grid">
+
+        <article class="card">
+          <div class="poster p1"></div>
+          <h3>Show title</h3>
+          <p>2019</p>
+        </article>
+
+        <article class="card">
+          <div class="poster p2"></div>
+          <h3>Show title</h3>
+          <p>2021</p>
+        </article>
+
+        <article class="card">
+          <div class="poster p3"></div>
+          <h3>Show title</h3>
+          <p>2016</p>
+        </article>
+
+        <article class="card">
+          <div class="poster p4"></div>
+          <h3>Show title</h3>
+          <p>2023</p>
+        </article>
+
+        <article class="card">
+          <div class="poster p5"></div>
+          <h3>Show title</h3>
+          <p>2012</p>
+        </article>
+
+        <article class="card">
+          <div class="poster p6"></div>
+          <h3>Show title</h3>
+          <p>2020</p>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Show data from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  </footer>
+
+</body>
+</html>
