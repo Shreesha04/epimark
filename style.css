@@ -143,6 +143,11 @@ main {
   font-weight: 600;
 }
 
+.status {
+  margin: 0 0 1.5rem;
+  color: var(--muted);
+}
+
 .grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
