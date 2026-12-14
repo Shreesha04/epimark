@@ -2,13 +2,18 @@ const form = document.getElementById("search-form");
 const input = document.getElementById("search-input");
 const grid = document.getElementById("results-grid");
 const status = document.getElementById("status");
+const resultsSection = document.getElementById("results-section");
+const home = document.getElementById("home");
+const homeStatus = document.getElementById("home-status");
 
+// ---------- Search ----------
 form.addEventListener("submit", async (event) => {
   event.preventDefault(); // stop the page from reloading
 
   const query = input.value.trim();
   if (!query) return;
 
+  showResults();
   grid.innerHTML = "";
   status.textContent = "Searching...";
 
@@ -33,27 +38,65 @@ form.addEventListener("submit", async (event) => {
   }
 });
 
-// Builds one show card
-function makeCard(show) {
+// Clearing the search box brings the home suggestions back
+input.addEventListener("input", () => {
+  if (input.value.trim() === "") showHome();
+});
+
+function showResults() {
+  home.hidden = true;
+  resultsSection.hidden = false;
+}
+
+function showHome() {
+  resultsSection.hidden = true;
+  home.hidden = false;
+}
+
+// ---------- Home suggestions ----------
+async function loadTrending() {
+  try {
+    const response = await fetch("/api/trending");
+    const data = await response.json();
+
+    if (!response.ok) {
+      homeStatus.textContent = "Could not load suggestions right now.";
+      return;
+    }
+
+    const showsRow = document.getElementById("trending-shows");
+    const moviesRow = document.getElementById("trending-movies");
+    data.shows.forEach((show) => showsRow.appendChild(makeCard(show)));
+    data.movies.forEach((movie) => moviesRow.appendChild(makeCard(movie)));
+    homeStatus.hidden = true;
+  } catch (error) {
+    homeStatus.textContent = "Could not load suggestions. Check your connection.";
+  }
+}
+
+loadTrending();
+
+// ---------- Card ----------
+function makeCard(item) {
   const card = document.createElement("article");
   card.className = "card";
 
   const poster = document.createElement("div");
   poster.className = "poster";
 
-  if (show.poster) {
+  if (item.poster) {
     const img = document.createElement("img");
-    img.src = show.poster;
-    img.alt = `Poster of ${show.name}`;
+    img.src = item.poster;
+    img.alt = `Poster of ${item.name}`;
     img.loading = "lazy";
     poster.appendChild(img);
   }
 
   const title = document.createElement("h3");
-  title.textContent = show.name;
+  title.textContent = item.name;
 
   const year = document.createElement("p");
-  year.textContent = show.year;
+  year.textContent = item.year;
 
   card.append(poster, title, year);
   return card;

@@ -32,11 +32,25 @@
       </form>
     </section>
 
-    <section class="results" aria-labelledby="results-title">
+    <section class="results" id="results-section" aria-labelledby="results-title" hidden>
       <h2 id="results-title">Results</h2>
-      <p id="status" class="status" aria-live="polite">Search for a show to get started.</p>
+      <p id="status" class="status" aria-live="polite"></p>
       <div class="grid" id="results-grid"></div>
     </section>
+
+    <div id="home">
+      <section class="home-section" aria-labelledby="trending-shows-title">
+        <h2 id="trending-shows-title">Trending shows this week</h2>
+        <div class="rail" id="trending-shows"></div>
+      </section>
+
+      <section class="home-section" aria-labelledby="trending-movies-title">
+        <h2 id="trending-movies-title">Trending movies this week</h2>
+        <div class="rail" id="trending-movies"></div>
+      </section>
+
+      <p id="home-status" class="status" aria-live="polite">Loading suggestions...</p>
+    </div>
   </main>
 
   <footer>

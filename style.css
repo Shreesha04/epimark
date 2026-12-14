@@ -191,6 +191,28 @@ main {
 .p5 { background: linear-gradient(160deg, #2e4f7a, #14121c); }
 .p6 { background: linear-gradient(160deg, #4d6b2d, #14121c); }
 
+/* ---------- Home suggestions (scrolling rows) ---------- */
+.home-section { margin-bottom: 2.75rem; }
+
+.home-section h2 {
+  margin: 0 0 1.25rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.rail {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  padding-bottom: 0.75rem;
+  scroll-snap-type: x proximity;
+}
+
+.rail .card {
+  flex: 0 0 160px;
+  scroll-snap-align: start;
+}
+
 /* ---------- Footer ---------- */
 footer {
   max-width: 1100px;
