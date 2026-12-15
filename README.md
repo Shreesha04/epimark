@@ -1,5 +1,8 @@
 # Epimark
 
+Intro
+Built as a hobby project while learning web development.
+
 A simple website for finding TV shows and movies and, soon, keeping track of the episodes you have watched. It is a hobby project inspired by TV Time, built slowly in small steps.
 
 **Live site:** https://epimark.vercel.app
