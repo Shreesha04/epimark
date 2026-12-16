@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Epimark</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="detail-page">
+
+  <!-- Faded picture behind the page. show.js fills it in. -->
+  <div class="backdrop" id="d-backdrop"></div>
+
+  <header class="topbar">
+    <a class="logo" href="/">Epimark</a>
+    <nav>
+      <a href="/">Search</a>
+      <a href="#">My shows</a>
+      <a href="#">Calendar</a>
+    </nav>
+  </header>
+
+  <main>
+    <a class="back" href="/">← Back to search</a>
+
+    <p id="detail-status" class="status" aria-live="polite">Loading...</p>
+
+    <article class="detail" id="detail" hidden>
+      <div class="detail-poster" id="d-poster-box">
+        <img id="d-poster" alt="">
+      </div>
+
+      <div class="detail-info">
+        <p class="kind" id="d-kind"></p>
+        <h1 id="d-title"></h1>
+        <p class="tagline" id="d-tagline"></p>
+
+        <div class="meta">
+          <span class="rating" id="d-rating"></span>
+          <span id="d-year"></span>
+          <span id="d-runtime"></span>
+        </div>
+
+        <ul class="chips" id="d-genres"></ul>
+
+        <h2>Overview</h2>
+        <p class="overview" id="d-overview"></p>
+
+        <dl class="facts" id="d-facts"></dl>
+      </div>
+    </article>
+  </main>
+
+  <footer>
+    <p>Show data from TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</p>
+  </footer>
+
+  <script src="show.js"></script>
+</body>
+</html>
