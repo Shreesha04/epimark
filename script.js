@@ -78,8 +78,9 @@ loadTrending();
 
 // ---------- Card ----------
 function makeCard(item) {
-  const card = document.createElement("article");
+  const card = document.createElement("a");
   card.className = "card";
+  card.href = `/show.html?type=${item.type}&id=${item.id}`;
 
   const poster = document.createElement("div");
   poster.className = "poster";

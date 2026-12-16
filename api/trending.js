@@ -27,6 +27,7 @@ module.exports = async (req, res) => {
 
     const shows = tvData.results.slice(0, 12).map((item) => ({
       id: item.id,
+      type: "tv",
       name: item.name,
       year: item.first_air_date ? item.first_air_date.slice(0, 4) : "",
       poster: poster(item.poster_path),
@@ -34,6 +35,7 @@ module.exports = async (req, res) => {
 
     const movies = movieData.results.slice(0, 12).map((item) => ({
       id: item.id,
+      type: "movie",
       name: item.title,
       year: item.release_date ? item.release_date.slice(0, 4) : "",
       poster: poster(item.poster_path),

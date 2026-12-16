@@ -154,6 +154,15 @@ main {
   gap: 1.5rem 1.25rem;
 }
 
+a.card { display: block; }
+
+a.card .poster { transition: border-color 0.15s, transform 0.15s; }
+
+a.card:hover .poster {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+
 .card h3 {
   margin: 0.75rem 0 0;
   font-size: 1rem;

@@ -28,6 +28,7 @@ module.exports = async (req, res) => {
     // Keep only what our site needs
     const shows = data.results.map((show) => ({
       id: show.id,
+      type: "tv",
       name: show.name,
       year: show.first_air_date ? show.first_air_date.slice(0, 4) : "",
       poster: show.poster_path
