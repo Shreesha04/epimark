@@ -3,6 +3,16 @@ const params = new URLSearchParams(window.location.search);
 const type = params.get("type");
 const id = params.get("id");
 
+// "Back" returns to the page you came from (your search results or the home
+// screen). If you opened this page directly, it goes to the home page.
+document.querySelector(".back").addEventListener("click", (event) => {
+  const cameFromThisSite = document.referrer.startsWith(window.location.origin);
+  if (cameFromThisSite && window.history.length > 1) {
+    event.preventDefault();
+    window.history.back();
+  }
+});
+
 const statusLine = document.getElementById("detail-status");
 const detail = document.getElementById("detail");
 

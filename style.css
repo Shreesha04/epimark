@@ -213,8 +213,14 @@ a.card:hover .poster {
   display: flex;
   gap: 1.25rem;
   overflow-x: auto;
-  padding-bottom: 0.75rem;
+  /* Extra room around the cards so the hover lift and border are not clipped.
+     The negative margin cancels the padding so the spacing looks the same. */
+  padding: 8px 4px 0.75rem;
+  margin: -8px -4px 0;
   scroll-snap-type: x proximity;
+  scroll-padding-inline: 4px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
 }
 
 .rail .card {

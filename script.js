@@ -7,12 +7,18 @@ const home = document.getElementById("home");
 const homeStatus = document.getElementById("home-status");
 
 // ---------- Search ----------
-form.addEventListener("submit", async (event) => {
+form.addEventListener("submit", (event) => {
   event.preventDefault(); // stop the page from reloading
 
   const query = input.value.trim();
   if (!query) return;
 
+  // Remember the search in the address, e.g. /?q=breaking+bad
+  window.history.replaceState(null, "", `?q=${encodeURIComponent(query)}`);
+  runSearch(query);
+});
+
+async function runSearch(query) {
   showResults();
   grid.innerHTML = "";
   status.textContent = "Searching...";
@@ -36,11 +42,14 @@ form.addEventListener("submit", async (event) => {
   } catch (error) {
     status.textContent = "Could not reach the server. Check your connection.";
   }
-});
+}
 
 // Clearing the search box brings the home suggestions back
 input.addEventListener("input", () => {
-  if (input.value.trim() === "") showHome();
+  if (input.value.trim() === "") {
+    window.history.replaceState(null, "", window.location.pathname);
+    showHome();
+  }
 });
 
 function showResults() {
@@ -75,6 +84,13 @@ async function loadTrending() {
 }
 
 loadTrending();
+
+// If the address has ?q=..., run that search straight away
+const savedQuery = new URLSearchParams(window.location.search).get("q");
+if (savedQuery) {
+  input.value = savedQuery;
+  runSearch(savedQuery);
+}
 
 // ---------- Card ----------
 function makeCard(item) {
