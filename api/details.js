@@ -47,6 +47,18 @@ module.exports = async (req, res) => {
       runtime: type === "movie" ? d.runtime || null : (d.episode_run_time || [])[0] || null,
       seasons: type === "tv" ? d.number_of_seasons : null,
       episodes: type === "tv" ? d.number_of_episodes : null,
+      // Season 0 is "Specials" on TMDB, so we skip it for now
+      seasonList:
+        type === "tv"
+          ? (d.seasons || [])
+              .filter((s) => s.season_number > 0)
+              .map((s) => ({
+                number: s.season_number,
+                name: s.name,
+                episodes: s.episode_count,
+                airDate: s.air_date || "",
+              }))
+          : [],
       poster: d.poster_path ? `https://image.tmdb.org/t/p/w500${d.poster_path}` : null,
       backdrop: d.backdrop_path ? `https://image.tmdb.org/t/p/w1280${d.backdrop_path}` : null,
     };
